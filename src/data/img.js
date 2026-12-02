@@ -233,6 +233,8 @@ export default {
     "trend": "chart_increasing",
     "decline": "chart_decreasing",
     "attach": "paperclip",
+    "brush": "toothbrush",
+    "wallet": "purse",
   },
   es: {
     "hola": "waving_hand",
@@ -510,6 +512,7 @@ export default {
     "el archivo adjunto": "paperclip",
     "la factura": "receipt",
     "agradecer": "folded_hands",
+    "el aeropuerto": "airplane_departure",
   },
   zh: {
     "你好": "waving_hand",
@@ -749,5 +752,8 @@ export default {
     "邮件": "e_mail",
     "附件": "paperclip",
     "感谢": "folded_hands",
+    "饭店": "fork_and_knife_with_plate",
+    "饭馆": "fork_and_knife_with_plate",
+    "照片": "framed_picture",
   },
 };
