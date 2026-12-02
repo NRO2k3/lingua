@@ -2,6 +2,7 @@ import { Avatar, Button, ConfigProvider, Tag, Tooltip, theme } from 'antd';
 import { SoundOutlined } from '@ant-design/icons';
 import { COURSES, LANG_UI } from '../lib/courses.js';
 import { speak } from '../lib/speech.js';
+import { wordImg } from '../lib/img.js';
 import { CJK_RE, splitUnits } from '../lib/utils.js';
 
 // Đưa token của Ant Design ra biến CSS cho các phần tự vẽ (thẻ lật, bong bóng chat…)
@@ -60,12 +61,19 @@ export function MarkedText({ text, result }) {
   ));
 }
 
+// Ảnh minh hoạ của từ; từ chưa có ảnh thì không vẽ gì. alt rỗng vì chữ đã ở ngay cạnh ảnh
+export function WordImg({ lang, v, size = 56, alt = '', className = '' }) {
+  const src = wordImg(lang, v);
+  return src ? <img className={'word-img ' + className} src={src} alt={alt} width={size} height={size} loading="lazy" decoding="async" draggable={false} /> : null;
+}
+
 export function Flashcard({ v, lang, flipped, onFlip }) {
   return (
     <div className={'flash' + (flipped ? ' flipped' : '')} onClick={onFlip} role="button" tabIndex={0}
       aria-label="Lật thẻ" onKeyDown={e => { if (e.key === 'Enter') onFlip(); }}>
       <div className="flash-inner">
         <div className="flash-face">
+          <WordImg lang={lang} v={v} size={88} className="flash-img" />
           <div className="flash-word">{v.w}</div>
           <div className="flash-sub">{v.ipa}</div>
           <SoundButton text={v.w} lang={lang} type="default" size="large" />

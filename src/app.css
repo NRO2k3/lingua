@@ -83,6 +83,13 @@ a { -webkit-tap-highlight-color: transparent; }
 .flash-sub { color: var(--text-2); }
 .flash-ex { color: var(--text); }
 .flash-hint { color: var(--text-3); font-size: 13px; }
+.flash:has(.flash-img) { height: 320px; }
+
+/* Ảnh minh hoạ từ vựng (Fluent Emoji 3D) */
+.word-img { flex: none; object-fit: contain; user-select: none; pointer-events: none; }
+.q-img { display: block; margin: 8px auto 20px; width: 132px; height: 132px; }
+@media (max-width: 480px) { .q-img { width: 108px; height: 108px; } }
+.wrong-img { width: 40px; height: 40px; vertical-align: middle; }
 
 /* Hội thoại */
 .chat { display: flex; flex-direction: column; gap: 14px; }

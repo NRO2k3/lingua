@@ -7,7 +7,7 @@ import {
 import { COURSES, LEVEL_NAME, findUnit } from '../lib/courses.js';
 import { useProgress } from '../lib/store.js';
 import { speakAll, stopRec, stopSpeaking } from '../lib/speech.js';
-import { ChatLine, Flashcard, HanViet, LangTheme, Pinyin, SoundButton } from '../components/common.jsx';
+import { ChatLine, Flashcard, HanViet, LangTheme, Pinyin, SoundButton, WordImg } from '../components/common.jsx';
 import SpeakStep from './SpeakStep.jsx';
 import QuizStep from './QuizStep.jsx';
 import ReadingStep from './ReadingStep.jsx';
@@ -66,6 +66,7 @@ function VocabStep({ u, lang }) {
                       <Text type="secondary" italic>{v.exVi}</Text>
                     </div>
                   </div>
+                  <WordImg lang={lang} v={v} />
                 </Flex>
               </Card></Item>
             </Col>

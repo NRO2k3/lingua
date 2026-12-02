@@ -1,5 +1,6 @@
 import { shuffle, norm, noAccent, tidy } from './utils.js';
 import { hasAnyVoice, ttsAvailable } from './speech.js';
+import { wordImg } from './img.js';
 
 const KIND = { mc: 'Chọn đáp án đúng', fill: 'Điền vào chỗ trống', order: 'Sắp xếp thành câu' };
 
@@ -12,9 +13,9 @@ export function shuffleOptions(q) {
 // Nghĩa chính: phần trước dấu ";" — hai từ cùng nghĩa chính không được làm phương án của nhau
 const mainSense = v => norm(String(v.vi).split(';')[0].replace(/\(.*?\)/g, ''));
 
-// 4 câu từ vựng sinh tự động + tối đa 12 bài tập lấy ngẫu nhiên, trộn lẫn.
+// 4 câu từ vựng sinh tự động (+1 câu nhìn hình nếu bài có từ có ảnh) + tối đa 12 bài tập lấy ngẫu nhiên, trộn lẫn.
 // tag (vd 'es-ES'): nếu trình duyệt không đọc được ngôn ngữ này thì câu nghe đổi thành câu chọn từ
-export function buildQuiz(u, zh, tag) {
+export function buildQuiz(u, zh, tag, lang) {
   const canListen = tag ? ttsAvailable(tag) : hasAnyVoice();
   const vs = shuffle(u.vocab);
   const label = x => zh ? `${x.w} · ${x.ipa}` : x.w;
@@ -28,6 +29,13 @@ export function buildQuiz(u, zh, tag) {
   { const v = vs[3], o = four(v); vq.push(canListen
     ? { type: 'listen', kind: 'Nghe và chọn từ bạn nghe được', say: v.w, vi: v.vi, options: o.map(label), answer: o.indexOf(v) }
     : { type: 'mc', kind: 'Chọn từ đúng', q: v.vi, options: o.map(label), answer: o.indexOf(v) }); }
+  // Nhìn hình: phương án nhiễu không được trùng ảnh (vd "anh trai" và "con trai" cùng ảnh cậu bé)
+  const pv = lang && vs.slice(4).find(x => wordImg(lang, x));
+  if (pv) {
+    const img = wordImg(lang, pv);
+    const o = shuffle([pv, ...vs.filter(x => x.w !== pv.w && mainSense(x) !== mainSense(pv) && wordImg(lang, x) !== img).slice(0, 3)]);
+    if (o.length === 4) vq.push({ type: 'mc', kind: 'Nhìn hình, chọn từ đúng', q: '', img, say: pv.w, vi: pv.vi, options: o.map(label), answer: o.indexOf(pv) });
+  }
   const ex = shuffle(u.exercises).slice(0, 12).map(e => ({ ...(e.type === 'mc' ? shuffleOptions(e) : e), kind: KIND[e.type] }));
   return shuffle([...vq, ...ex]).map(q => q.type === 'order' ? { ...q, words: shuffle(q.words) } : q);
 }

@@ -58,7 +58,7 @@ function QuizResult({ u, lang, idx, summary, correct, total, wrongs, onRetry, on
               <List.Item>
                 <List.Item.Meta
                   avatar={<CloseCircleFilled style={{ color: 'var(--error)', fontSize: 18 }} />}
-                  title={q.type === 'listen' ? `🔊 ${q.say}` : q.type === 'order' ? q.vi : <WithBlank text={q.q} />}
+                  title={q.type === 'listen' ? `🔊 ${q.say}` : q.img ? <><img className="word-img wrong-img" src={q.img} alt="" /> {q.vi}</> : q.type === 'order' ? q.vi : <WithBlank text={q.q} />}
                   description={<>Đáp án: <Text strong>{rightText(q, zh)}</Text>{q.explain && <><br />{q.explain}</>}</>} />
               </List.Item>
             )} />
@@ -105,7 +105,7 @@ function BottomSheet({ ans, q, zh, i, last, canCheck, showCheck, onCheck, onNext
 
 export default function QuizStep({ u, lang, idx, onGoStep, onBusy }) {
   const zh = !!COURSES[lang].noSpace, tag = COURSES[lang].tts;
-  const [qs, setQs] = useState(() => buildQuiz(u, zh, tag));
+  const [qs, setQs] = useState(() => buildQuiz(u, zh, tag, lang));
   const [i, setI] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -132,7 +132,7 @@ export default function QuizStep({ u, lang, idx, onGoStep, onBusy }) {
   useEffect(() => () => onBusy?.(false), []);
 
   const restart = () => {
-    setQs(buildQuiz(u, zh, tag)); setI(0); setCorrect(0); setCombo(0); setWrongs([]);
+    setQs(buildQuiz(u, zh, tag, lang)); setI(0); setCorrect(0); setCombo(0); setWrongs([]);
     setAns(null); setFill(''); setPicked([]); setSummary(null);
   };
 
@@ -238,6 +238,8 @@ export default function QuizStep({ u, lang, idx, onGoStep, onBusy }) {
               <Flex justify="center" style={{ margin: '20px 0 24px' }}>
                 <Button type="primary" shape="circle" className="listen-btn" icon={<SoundFilled />} onClick={() => speak(q.say, tag)} aria-label="Nghe lại" />
               </Flex>
+            ) : q.img ? (
+              <img className="word-img q-img" src={q.img} alt="Hình minh hoạ, chọn từ đúng với hình" width={132} height={132} draggable={false} />
             ) : (
               <div className="q-text">
                 <Flex align="center" gap={8} wrap>

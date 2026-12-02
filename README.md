@@ -91,6 +91,7 @@ Lần đầu cần vào **Settings → Pages** của repo, chọn **Source: GitH
 |---|---|---|
 | Từ vựng tiếng Anh theo cấp A1–B2 | The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html (bản sao: [openlanguageprofiles/olp-en-cefrj](https://github.com/openlanguageprofiles/olp-en-cefrj)) | Dùng miễn phí cho nghiên cứu và thương mại, có trích dẫn |
 | Từ vựng HSK 3.0 cấp 1–4 | [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | MIT |
+| Ảnh minh hoạ từ vựng (`public/img/w/`) | [microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji), bộ 3D, thu nhỏ thành WebP | MIT (`public/img/w/LICENSE.txt`) |
 | Từ thông dụng tiếng Tây Ban Nha | [doozan/spanish_data](https://github.com/doozan/spanish_data) `frequency.csv`, từ [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) | CC BY-SA 3.0 — nên `src/data/bank/es.json` cũng phát hành theo CC BY-SA |
 
 Nghĩa tiếng Việt, phiên âm IPA (tiếng Anh), âm Hán Việt và toàn bộ bài học, bài đọc do AI biên soạn

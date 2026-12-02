@@ -8,7 +8,7 @@ import { COURSES, LEVEL_NAME } from '../lib/courses.js';
 import { bankKey, getProgress, update, useProgress } from '../lib/store.js';
 import { play } from '../lib/sfx.js';
 import { dayStr, noAccent, pct, shuffle } from '../lib/utils.js';
-import { Flashcard, HanViet, LangTheme, SoundButton } from '../components/common.jsx';
+import { Flashcard, HanViet, LangTheme, SoundButton, WordImg } from '../components/common.jsx';
 import { EASE } from '../components/motion.jsx';
 
 const { Title, Text, Paragraph } = Typography;
@@ -53,6 +53,7 @@ function WordList({ lang, words, srs, onAdd }) {
                 </Flex>
                 <div className="bank-mean">{v.vi}</div>
               </div>
+              <WordImg lang={lang} v={v} size={44} />
             </Flex>
           </List.Item>
         );
