@@ -1,7 +1,8 @@
 // Kiểm tra file ảnh, điều kiện nghĩa và số thẻ có ảnh trong các bài học / kho từ.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import ART, { STUDY_ONLY } from '../src/data/generated-word-art.js';
+import GENERATED_ART, { STUDY_ONLY } from '../src/data/generated-word-art.js';
+import SHARED_ART from '../src/data/shared-word-art.js';
 import { pictureQuizSources, wordImageSources } from '../src/lib/img.js';
 import { buildQuiz } from '../src/lib/quiz.js';
 
@@ -17,6 +18,7 @@ for (const { after, unit } of (await openData('more')).flat()) {
   }
 }
 const ext = Object.assign({}, ...(await openData('ext')));
+const ART = { ...GENERATED_ART, ...SHARED_ART };
 const generated = new Set();
 for (const [lang, entries] of Object.entries(ART)) {
   assert.ok(Object.hasOwn(window.COURSES, lang), 'Unknown language: ' + lang);

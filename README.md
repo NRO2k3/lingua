@@ -82,7 +82,9 @@ Muốn thêm/sửa bài học: sửa `src/data/*.js` theo [src/data/SCHEMA.md](s
 ### Ảnh từ vựng
 
 Bản tiếng Anh có minh hoạ cho cả 760 mục từ trong 38 bài học A1–B2. Kho từ vựng rộng hơn chỉ hiện ảnh khi
-từ và nghĩa phù hợp với ảnh đã có. Tiếng Tây Ban Nha và tiếng Trung chưa có ảnh mới nên dùng ảnh Fluent Emoji 3D cũ (`src/data/emoji-art.js`).
+từ và nghĩa phù hợp với ảnh đã có. Từ tiếng Tây Ban Nha và tiếng Trung cùng nghĩa tiếng Việt với một từ tiếng Anh dùng chung ảnh đó
+(`src/data/shared-word-art.js`, tạo lại bằng `node scripts/shared-art.mjs`); từ khác dùng ảnh Fluent Emoji 3D cũ
+(`src/data/emoji-art.js`).
 
 Ảnh vẽ mới lưu dưới dạng WebP thu nhỏ trong `public/img/generated/`; tra cứu theo từ và nghĩa trong
 `src/data/generated-word-art.js`. Ảnh được dùng ở danh sách từ, thẻ ghi nhớ, kho từ, ôn tập và các câu đố hình
