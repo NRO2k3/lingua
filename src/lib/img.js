@@ -1,16 +1,20 @@
 import GENERATED_ART, { STUDY_ONLY } from '../data/generated-word-art.js';
+import EMOJI_ART from '../data/emoji-art.js';
 
 const normalize = value => String(value ?? '').normalize('NFC').trim().toLowerCase();
 const own = (obj, key) => obj && Object.hasOwn(obj, key) ? obj[key] : undefined;
 
-// Chỉ dùng ảnh minh hoạ mới đúng nghĩa; từ chưa có ảnh chỉ hiện chữ.
+// Ảnh minh hoạ mới đúng nghĩa; ngôn ngữ chưa có ảnh mới (es, zh) dùng ảnh emoji cũ. Không có ảnh thì chỉ hiện chữ.
 export function wordImageSources(lang, v, base = import.meta.env?.BASE_URL ?? './') {
   const word = v?.w;
   if (!word) return [];
   const meaning = normalize(v.vi);
   const rules = own(own(GENERATED_ART, lang), normalize(word)) ?? [];
   const generated = rules.find(([, ...senses]) => !senses.length || senses.some(s => meaning.includes(normalize(s))));
-  return generated ? [base + 'img/generated/' + generated[0] + '.webp'] : [];
+  if (generated) return [base + 'img/generated/' + generated[0] + '.webp'];
+  const e = own(own(EMOJI_ART, lang), word);
+  const [name, sense] = Array.isArray(e) ? e : [e];
+  return name && (!sense || String(v.vi).includes(sense)) ? [base + 'img/w/' + name + '.webp'] : [];
 }
 
 // Hình ví dụ của một cụm từ/nghĩa có thể đúng với nhiều phương án nên không ra riêng làm đề.

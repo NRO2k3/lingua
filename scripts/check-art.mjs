@@ -34,7 +34,6 @@ const folder = new URL('../public/img/generated/', import.meta.url);
 assert.deepEqual(readdirSync(folder).filter(name => name.endsWith('.webp')).sort(), [...generated].sort());
 assert.ok(generated.size, 'No generated art to verify');
 assert.ok([...STUDY_ONLY].every(name => generated.has(name + '.webp')), 'Study illustration must refer to a real asset');
-assert.ok(!readdirSync(new URL('../public/img/', import.meta.url)).includes('w'), 'Legacy vocabulary assets must not ship');
 for (const name of generated) {
   const data = readFileSync(new URL(name, folder));
   assert.equal(data.subarray(0, 4).toString(), 'RIFF', name);
@@ -49,7 +48,7 @@ function countArt(lang, entries) {
   for (const v of entries) {
     const urls = wordImageSources(lang, v, base);
     if (urls[0]?.startsWith(base + 'img/generated/')) newArt++;
-    assert.ok(urls.every(url => url.startsWith(base + 'img/generated/')), 'Unexpected non-generated vocabulary art');
+    if (lang === 'en') assert.ok(urls.every(url => url.startsWith(base + 'img/generated/')), 'Unexpected non-generated vocabulary art');
     for (const url of urls) {
       assert.ok(url.startsWith(base + 'img/'), 'Broken Pages base: ' + url);
       if (checked.has(url)) continue;
@@ -57,7 +56,8 @@ function countArt(lang, entries) {
       assert.ok(readFileSync(new URL('../public/' + url.slice(base.length), import.meta.url)).length > 0, 'Empty art file: ' + url);
     }
   }
-  return { entries: entries.length, generated: newArt, noArt: entries.length - newArt };
+  const emoji = entries.filter(v => wordImageSources(lang, v, base)[0]?.startsWith(base + 'img/w/')).length;
+  return { entries: entries.length, generated: newArt, emoji, noArt: entries.length - newArt - emoji };
 }
 const report = {};
 for (const [lang, course] of Object.entries(window.COURSES)) {

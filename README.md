@@ -82,12 +82,12 @@ Muốn thêm/sửa bài học: sửa `src/data/*.js` theo [src/data/SCHEMA.md](s
 ### Ảnh từ vựng
 
 Bản tiếng Anh có minh hoạ cho cả 760 mục từ trong 38 bài học A1–B2. Kho từ vựng rộng hơn chỉ hiện ảnh khi
-từ và nghĩa phù hợp với ảnh đã có. Các mục tiếng Tây Ban Nha và tiếng Trung chưa có ảnh mới vẫn hiện chữ.
+từ và nghĩa phù hợp với ảnh đã có. Tiếng Tây Ban Nha và tiếng Trung chưa có ảnh mới nên dùng ảnh Fluent Emoji 3D cũ (`src/data/emoji-art.js`).
 
 Ảnh vẽ mới lưu dưới dạng WebP thu nhỏ trong `public/img/generated/`; tra cứu theo từ và nghĩa trong
 `src/data/generated-word-art.js`. Ảnh được dùng ở danh sách từ, thẻ ghi nhớ, kho từ, ôn tập và các câu đố hình
 đã có. Không đặt ảnh sách cho động từ “book” (đặt chỗ). Từ chưa có ảnh minh hoạ đúng nghĩa hoặc ảnh không tải được
-chỉ hiện chữ, không hiển thị emoji thay thế. Ảnh dùng làm ví dụ theo ngữ cảnh, như với từ trừu tượng, không dùng
+chỉ hiện chữ. Ảnh dùng làm ví dụ theo ngữ cảnh, như với từ trừu tượng, không dùng
 riêng lẻ làm câu đố nhìn hình. Kiểm tra đường dẫn, kích thước file và độ phủ:
 `node scripts/check-art.mjs`.
 
@@ -103,6 +103,7 @@ Lần đầu cần vào **Settings → Pages** của repo, chọn **Source: GitH
 |---|---|---|
 | Từ vựng tiếng Anh theo cấp A1–B2 | The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html (bản sao: [openlanguageprofiles/olp-en-cefrj](https://github.com/openlanguageprofiles/olp-en-cefrj)) | Dùng miễn phí cho nghiên cứu và thương mại, có trích dẫn |
 | Từ vựng HSK 3.0 cấp 1–4 | [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | MIT |
+| Ảnh từ vựng tiếng Tây Ban Nha, tiếng Trung (`public/img/w/`) | [microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji), bộ 3D, thu nhỏ thành WebP | MIT (`public/img/w/LICENSE.txt`) |
 | Minh hoạ mới (`public/img/generated/`) | Ảnh tạo bằng AI cho dự án; không lấy từ bộ Fluent Emoji | Không kèm ảnh nguồn của bên thứ ba |
 | Từ thông dụng tiếng Tây Ban Nha | [doozan/spanish_data](https://github.com/doozan/spanish_data) `frequency.csv`, từ [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) | CC BY-SA 3.0 — nên `src/data/bank/es.json` cũng phát hành theo CC BY-SA |
 
