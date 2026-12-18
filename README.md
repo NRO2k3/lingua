@@ -81,10 +81,14 @@ Muốn thêm/sửa bài học: sửa `src/data/*.js` theo [src/data/SCHEMA.md](s
 
 ### Ảnh từ vựng
 
+Bản tiếng Anh có minh hoạ cho cả 760 mục từ trong 38 bài học A1–B2. Kho từ vựng rộng hơn chỉ hiện ảnh khi
+từ và nghĩa phù hợp với ảnh đã có. Các mục tiếng Tây Ban Nha và tiếng Trung chưa có ảnh mới vẫn hiện chữ.
+
 Ảnh vẽ mới lưu dưới dạng WebP thu nhỏ trong `public/img/generated/`; tra cứu theo từ và nghĩa trong
 `src/data/generated-word-art.js`. Ảnh được dùng ở danh sách từ, thẻ ghi nhớ, kho từ, ôn tập và các câu đố hình
 đã có. Không đặt ảnh sách cho động từ “book” (đặt chỗ). Từ chưa có ảnh minh hoạ đúng nghĩa hoặc ảnh không tải được
-chỉ hiện chữ, không hiển thị emoji thay thế. Kiểm tra đường dẫn, kích thước file và độ phủ:
+chỉ hiện chữ, không hiển thị emoji thay thế. Ảnh dùng làm ví dụ theo ngữ cảnh, như với từ trừu tượng, không dùng
+riêng lẻ làm câu đố nhìn hình. Kiểm tra đường dẫn, kích thước file và độ phủ:
 `node scripts/check-art.mjs`.
 
 ## Deploy

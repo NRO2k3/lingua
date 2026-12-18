@@ -1,6 +1,6 @@
 import { shuffle, norm, noAccent, tidy } from './utils.js';
 import { hasAnyVoice, ttsAvailable } from './speech.js';
-import { wordImageSources } from './img.js';
+import { pictureQuizSources, wordImageSources } from './img.js';
 
 const KIND = { mc: 'Chọn đáp án đúng', fill: 'Điền vào chỗ trống', order: 'Sắp xếp thành câu' };
 
@@ -30,7 +30,7 @@ export function buildQuiz(u, zh, tag, lang) {
     ? { type: 'listen', kind: 'Nghe và chọn từ bạn nghe được', say: v.w, vi: v.vi, options: o.map(label), answer: o.indexOf(v) }
     : { type: 'mc', kind: 'Chọn từ đúng', q: v.vi, options: o.map(label), answer: o.indexOf(v) }); }
   // Chỉ ra đề nhìn hình khi có ảnh vẽ riêng; tránh dùng cùng hình cho hai phương án.
-  const pv = lang && vs.slice(4).find(x => wordImageSources(lang, x).length);
+  const pv = lang && vs.slice(4).find(x => pictureQuizSources(lang, x).length);
   if (pv) {
     const pictures = new Set(wordImageSources(lang, pv));
     const o = shuffle([pv, ...vs.filter(x => x.w !== pv.w && mainSense(x) !== mainSense(pv)

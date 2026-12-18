@@ -1,8 +1,8 @@
 // Kiểm tra file ảnh, điều kiện nghĩa và số thẻ có ảnh trong các bài học / kho từ.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import ART from '../src/data/generated-word-art.js';
-import { wordImageSources } from '../src/lib/img.js';
+import ART, { STUDY_ONLY } from '../src/data/generated-word-art.js';
+import { pictureQuizSources, wordImageSources } from '../src/lib/img.js';
 import { buildQuiz } from '../src/lib/quiz.js';
 
 globalThis.window = globalThis;
@@ -33,6 +33,7 @@ for (const [lang, entries] of Object.entries(ART)) {
 const folder = new URL('../public/img/generated/', import.meta.url);
 assert.deepEqual(readdirSync(folder).filter(name => name.endsWith('.webp')).sort(), [...generated].sort());
 assert.ok(generated.size, 'No generated art to verify');
+assert.ok([...STUDY_ONLY].every(name => generated.has(name + '.webp')), 'Study illustration must refer to a real asset');
 assert.ok(!readdirSync(new URL('../public/img/', import.meta.url)).includes('w'), 'Legacy vocabulary assets must not ship');
 for (const name of generated) {
   const data = readFileSync(new URL(name, folder));
@@ -73,6 +74,7 @@ for (const [lang, course] of Object.entries(window.COURSES)) {
     for (const q of quiz.filter(q => q.picture)) {
       const picSources = new Set(wordImageSources(lang, q.picture, base));
       assert.ok(picSources.size);
+      assert.ok(pictureQuizSources(lang, q.picture, base).length, "Illustrative context is not a quiz prompt");
       assert.equal(q.options[q.answer].split(' · ')[0], q.picture.w);
       for (const option of q.options.filter((_, ix) => ix !== q.answer)) {
         const distractor = vocab.find(v => v.w === option.split(' · ')[0]);
@@ -82,6 +84,7 @@ for (const [lang, course] of Object.entries(window.COURSES)) {
     }
   }
 }
-assert.deepEqual(wordImageSources('en', { w: 'book', vi: 'đặt chỗ' }, base), [], 'Verb sense must not show a book');
+assert.ok(!wordImageSources('en', { w: 'book', vi: 'đặt (vé, phòng)' }, base).some(src => src.endsWith('/closed-book.webp')), 'Verb sense must not show a book');
+assert.ok(wordImageSources('en', { w: 'book', vi: 'quyển sách' }, base).some(src => src.endsWith('/closed-book.webp')), 'Noun sense must keep the closed-book art');
 assert.deepEqual(wordImageSources('en', { w: 'constructor' }, base), []);
-console.log(JSON.stringify({ uniqueGeneratedFiles: generated.size, ...report }, null, 2));
+console.log(JSON.stringify({ uniqueGeneratedFiles: generated.size, studyOnlyFiles: STUDY_ONLY.size, ...report }, null, 2));
