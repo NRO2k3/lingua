@@ -1,6 +1,6 @@
 import { shuffle, norm, noAccent, tidy } from './utils.js';
 import { hasAnyVoice, ttsAvailable } from './speech.js';
-import { wordImg } from './img.js';
+import { wordImageSources } from './img.js';
 
 const KIND = { mc: 'Chọn đáp án đúng', fill: 'Điền vào chỗ trống', order: 'Sắp xếp thành câu' };
 
@@ -29,12 +29,14 @@ export function buildQuiz(u, zh, tag, lang) {
   { const v = vs[3], o = four(v); vq.push(canListen
     ? { type: 'listen', kind: 'Nghe và chọn từ bạn nghe được', say: v.w, vi: v.vi, options: o.map(label), answer: o.indexOf(v) }
     : { type: 'mc', kind: 'Chọn từ đúng', q: v.vi, options: o.map(label), answer: o.indexOf(v) }); }
-  // Nhìn hình: phương án nhiễu không được trùng ảnh (vd "anh trai" và "con trai" cùng ảnh cậu bé)
-  const pv = lang && vs.slice(4).find(x => wordImg(lang, x));
+  // Chỉ ra đề nhìn hình khi có ảnh vẽ riêng; tránh dùng cùng hình cho hai phương án.
+  const pv = lang && vs.slice(4).find(x => wordImageSources(lang, x).length);
   if (pv) {
-    const img = wordImg(lang, pv);
-    const o = shuffle([pv, ...vs.filter(x => x.w !== pv.w && mainSense(x) !== mainSense(pv) && wordImg(lang, x) !== img).slice(0, 3)]);
-    if (o.length === 4) vq.push({ type: 'mc', kind: 'Nhìn hình, chọn từ đúng', q: '', img, say: pv.w, vi: pv.vi, options: o.map(label), answer: o.indexOf(pv) });
+    const pictures = new Set(wordImageSources(lang, pv));
+    const o = shuffle([pv, ...vs.filter(x => x.w !== pv.w && mainSense(x) !== mainSense(pv)
+      && !wordImageSources(lang, x).some(src => pictures.has(src))).slice(0, 3)]);
+    if (o.length === 4) vq.push({ type: 'mc', kind: 'Nhìn hình, chọn từ đúng', q: '', picture: { w: pv.w, vi: pv.vi },
+      say: pv.w, vi: pv.vi, options: o.map(label), answer: o.indexOf(pv) });
   }
   const ex = shuffle(u.exercises).slice(0, 12).map(e => ({ ...(e.type === 'mc' ? shuffleOptions(e) : e), kind: KIND[e.type] }));
   return shuffle([...vq, ...ex]).map(q => q.type === 'order' ? { ...q, words: shuffle(q.words) } : q);

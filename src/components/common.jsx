@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { Avatar, Button, ConfigProvider, Tag, Tooltip, theme } from 'antd';
 import { SoundOutlined } from '@ant-design/icons';
 import { COURSES, LANG_UI } from '../lib/courses.js';
 import { speak } from '../lib/speech.js';
-import { wordImg } from '../lib/img.js';
+import { wordImageSources } from '../lib/img.js';
 import { CJK_RE, splitUnits } from '../lib/utils.js';
 
 // Đưa token của Ant Design ra biến CSS cho các phần tự vẽ (thẻ lật, bong bóng chat…)
@@ -61,10 +62,17 @@ export function MarkedText({ text, result }) {
   ));
 }
 
-// Ảnh minh hoạ của từ; từ chưa có ảnh thì không vẽ gì. alt rỗng vì chữ đã ở ngay cạnh ảnh
-export function WordImg({ lang, v, size = 56, alt = '', className = '' }) {
-  const src = wordImg(lang, v);
-  return src ? <img className={'word-img ' + className} src={src} alt={alt} width={size} height={size} loading="lazy" decoding="async" draggable={false} /> : null;
+// Chữ đã ở cạnh ảnh, nên ảnh mặc định chỉ dùng để minh hoạ (alt rỗng).
+export function WordImg({ lang, v, size = 56, alt = '', className = '', fallback = null }) {
+  const [src] = wordImageSources(lang, v);
+  return src ? <WordImage key={src} src={src} size={size} alt={alt} className={className} fallback={fallback} /> : fallback;
+}
+
+function WordImage({ src, size, alt, className, fallback }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return fallback;
+  return <img className={'word-img ' + className} src={src} alt={alt} width={size} height={size}
+    loading="lazy" decoding="async" draggable={false} onError={() => setFailed(true)} />;
 }
 
 export function Flashcard({ v, lang, flipped, onFlip }) {

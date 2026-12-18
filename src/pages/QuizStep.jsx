@@ -9,7 +9,7 @@ import { play } from '../lib/sfx.js';
 import { celebrate } from '../lib/celebrate.js';
 import { buildQuiz, checkFill, checkOrder, rightText } from '../lib/quiz.js';
 import { dayStr, pct, today } from '../lib/utils.js';
-import { Pinyin, SoundButton, WithBlank } from '../components/common.jsx';
+import { Pinyin, SoundButton, WithBlank, WordImg } from '../components/common.jsx';
 import { CountFromZero, EASE, FadeIn } from '../components/motion.jsx';
 
 const { Text } = Typography;
@@ -58,7 +58,7 @@ function QuizResult({ u, lang, idx, summary, correct, total, wrongs, onRetry, on
               <List.Item>
                 <List.Item.Meta
                   avatar={<CloseCircleFilled style={{ color: 'var(--error)', fontSize: 18 }} />}
-                  title={q.type === 'listen' ? `🔊 ${q.say}` : q.img ? <><img className="word-img wrong-img" src={q.img} alt="" /> {q.vi}</> : q.type === 'order' ? q.vi : <WithBlank text={q.q} />}
+                  title={q.type === 'listen' ? `🔊 ${q.say}` : q.picture ? <><WordImg lang={lang} v={q.picture} className="wrong-img" size={40} /> {q.vi}</> : q.type === 'order' ? q.vi : <WithBlank text={q.q} />}
                   description={<>Đáp án: <Text strong>{rightText(q, zh)}</Text>{q.explain && <><br />{q.explain}</>}</>} />
               </List.Item>
             )} />
@@ -238,8 +238,9 @@ export default function QuizStep({ u, lang, idx, onGoStep, onBusy }) {
               <Flex justify="center" style={{ margin: '20px 0 24px' }}>
                 <Button type="primary" shape="circle" className="listen-btn" icon={<SoundFilled />} onClick={() => speak(q.say, tag)} aria-label="Nghe lại" />
               </Flex>
-            ) : q.img ? (
-              <img className="word-img q-img" src={q.img} alt="Hình minh hoạ, chọn từ đúng với hình" width={132} height={132} draggable={false} />
+            ) : q.picture ? (
+              <WordImg lang={lang} v={q.picture} className="q-img" size={132} alt={q.vi}
+                fallback={<div className="q-text">{q.vi}</div>} />
             ) : (
               <div className="q-text">
                 <Flex align="center" gap={8} wrap>
